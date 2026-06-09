@@ -1,0 +1,23 @@
+.unauthorized-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gray-100);
+}
+
+.unauthorized-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.unauthorized-container h1 {
+  font-size: 2rem;
+  color: var(--danger);
+  margin-bottom: 1rem;
+}
+
+.unauthorized-container p {
+  color: var(--gray-800);
+  margin-bottom: 2rem;
+}
