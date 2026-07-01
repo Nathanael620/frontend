@@ -12,15 +12,16 @@ const Login = () => {
     setCredentials(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
+// Dans Login.jsx — ajouter un état loading
+const [loading, setLoading] = useState(false);
 
-    const result = await login(credentials);
-    if (!result.success) {
-      setError(result.error);
-    }
-  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);           // ← Affiche "Connexion en cours..."
+  const result = await login(credentials);
+  setLoading(false);          // ← Remet le bouton normal
+  if (!result.success) setError(result.error);
+};
 
   return (
     <div className="login-page">
@@ -55,8 +56,8 @@ const Login = () => {
 
           {error && <div className="error-message">{error}</div>}
 
-          <button type="submit" className="btn btn--primary btn--full">
-            Se connecter
+          <button type="submit" className="btn btn--primary btn--full" disabled={loading}>
+             {loading ? '⏳ Connexion en cours...' : 'Se connecter'}
           </button>
         </form>
 
