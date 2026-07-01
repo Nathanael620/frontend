@@ -65,7 +65,7 @@ const handleSubmit = async (e) => {
           <p>Comptes de test :</p>
           <small>admin/admin123 (ADMIN)</small>
           <small>vendeur/vendeur123 (VENDEUR)</small>
-          <small>proprietaire/proprio123 (PROPRIETAIRE)</small>
+          <small>proprietaire/proprietaire123 (PROPRIETAIRE)</small>
         </div>
       </div>
     </div>
